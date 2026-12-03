@@ -1,0 +1,552 @@
+scenarios:
+  - name: "The character tags of an artifact follow the operating unit"
+    steps:
+      - step: "Create partner of operating unit A"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_a_partner"
+        values:
+          name: "Char OU Partner A"
+
+      - step: "Create partner of operating unit B"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_b_partner"
+        values:
+          name: "Char OU Partner B"
+
+      - step: "Create operating unit A"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_a"
+        values:
+          name: "Char OU Unit A"
+          code: "CHARTOUA"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_a_partner.id"
+
+      - step: "Create operating unit B"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_b"
+        values:
+          name: "Char OU Unit B"
+          code: "CHARTOUB"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_b_partner.id"
+
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type for Char OU"
+          code: "/"
+          sequence: 10
+
+      - step: "Create school of operating unit A"
+        action: "create"
+        model: "school"
+        save_as: "school_a"
+        values:
+          name: "School A for Char OU"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+          operating_unit_ids: [[6, 0, ["REC: ou_a.id"]]]
+
+      - step: "Create school of operating unit B"
+        action: "create"
+        model: "school"
+        save_as: "school_b"
+        values:
+          name: "School B for Char OU"
+          code: "/"
+          grade_type_id: "REC: grade_type.id"
+          operating_unit_ids: [[6, 0, ["REC: ou_b.id"]]]
+
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade for Char OU"
+          code: "/"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Create class of school A"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "Class A for Char OU"
+          code: "/"
+          school_id: "REC: school_a.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Create class of school B"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "Class B for Char OU"
+          code: "/"
+          school_id: "REC: school_b.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Year for Char OU"
+          code: "/"
+          date_start: "2026-07-01"
+          date_end: "2027-06-30"
+
+      - step: "Create profile P-A of operating unit A"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "p_a"
+        values:
+          name: "Char OU Profile A"
+          code: "CTOU-PRF-A"
+          operating_unit_ids: [[6, 0, ["REC: ou_a.id"]]]
+
+      - step: "Create profile P-B of operating unit B"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "p_b"
+        values:
+          name: "Char OU Profile B"
+          code: "CTOU-PRF-B"
+          operating_unit_ids: [[6, 0, ["REC: ou_b.id"]]]
+
+      - step: "Create profile P-0 without operating unit"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "p_0"
+        values:
+          name: "Char OU Profile 0"
+          code: "CTOU-PRF-0"
+
+      - step: "Create profile P-C without operating unit yet"
+        action: "create"
+        model: "school_character_profile"
+        save_as: "p_c"
+        values:
+          name: "Char OU Profile C"
+          code: "CTOU-PRF-C"
+
+      - step: "Create construct of profile P-A"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "con_a"
+        values:
+          name: "Char OU Construct A"
+          code: "CTOU-CON-A"
+          profile_id: "REC: p_a.id"
+
+      - step: "Create construct of profile P-B"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "con_b"
+        values:
+          name: "Char OU Construct B"
+          code: "CTOU-CON-B"
+          profile_id: "REC: p_b.id"
+
+      - step: "Create construct of profile P-0"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "con_0"
+        values:
+          name: "Char OU Construct 0"
+          code: "CTOU-CON-0"
+          profile_id: "REC: p_0.id"
+
+      - step: "Create construct of profile P-C"
+        action: "create"
+        model: "school_character_construct"
+        save_as: "con_c"
+        values:
+          name: "Char OU Construct C"
+          code: "CTOU-CON-C"
+          profile_id: "REC: p_c.id"
+
+      - step: "Create sub-construct of profile P-A"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "s_a"
+        values:
+          name: "Char OU Sub A"
+          code: "CTOU-SUB-A"
+          construct_id: "REC: con_a.id"
+
+      - step: "Create sub-construct of profile P-0"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "s_0"
+        values:
+          name: "Char OU Sub 0"
+          code: "CTOU-SUB-0"
+          construct_id: "REC: con_0.id"
+
+      - step: "Create sub-construct of profile P-C"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "s_c"
+        values:
+          name: "Char OU Sub C"
+          code: "CTOU-SUB-C"
+          construct_id: "REC: con_c.id"
+
+      - step: "Create indicator of profile P-A"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "i_a"
+        values:
+          name: "Char OU Indicator A"
+          code: "CTOU-IND-A"
+          construct_id: "REC: con_a.id"
+          subconstruct_id: "REC: s_a.id"
+
+      - step: "Create indicator of profile P-0"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "i_0"
+        values:
+          name: "Char OU Indicator 0"
+          code: "CTOU-IND-0"
+          construct_id: "REC: con_0.id"
+          subconstruct_id: "REC: s_0.id"
+
+      - step: "Create artifact of operating unit A"
+        action: "create"
+        model: "school_learning_artifact"
+        save_as: "art_a"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: academic_year.id"
+          grade_class_id: "REC: class_a.id"
+          activity_name: "Char OU Activity A"
+          media_type: "photo"
+          user_id: "REF: base.user_admin"
+
+      - step: "Create artifact of operating unit B"
+        action: "create"
+        model: "school_learning_artifact"
+        save_as: "art_b"
+        values:
+          school_id: "REC: school_b.id"
+          academic_year_id: "REC: academic_year.id"
+          grade_class_id: "REC: class_b.id"
+          activity_name: "Char OU Activity B"
+          media_type: "photo"
+          user_id: "REF: base.user_admin"
+
+      - step: "S1 artifact A offers the tags of P-A and P-0"
+        action: "assert"
+        target: "art_a"
+        asserts:
+          allowed_subconstruct_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: s_a"
+              - "REC: s_0"
+
+      - step: "S1 artifact A offers the indicators of P-A and P-0"
+        action: "assert"
+        target: "art_a"
+        asserts:
+          allowed_indicator_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: i_a"
+              - "REC: i_0"
+
+      - step: "S1 artifact B offers the tags of P-0"
+        action: "assert"
+        target: "art_b"
+        asserts:
+          allowed_subconstruct_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: s_0"
+
+      - step: "S1 artifact B offers the indicators of P-0"
+        action: "assert"
+        target: "art_b"
+        asserts:
+          allowed_indicator_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: i_0"
+
+      - step: "S1 artifact B does not offer the tag of P-A"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain:
+          [
+            ["id", "=", "REC: s_a.id"],
+            ["id", "in", "EVAL: registry['art_b'].allowed_subconstruct_ids.ids"],
+          ]
+        save_as: "absent_tag_b"
+        expect_count: 0
+
+      - step: "S1 artifact B does not offer the indicator of P-A"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          [
+            ["id", "=", "REC: i_a.id"],
+            ["id", "in", "EVAL: registry['art_b'].allowed_indicator_ids.ids"],
+          ]
+        save_as: "absent_ind_b"
+        expect_count: 0
+
+      - step: "S1 artifact B marked as not clearly evident is saved"
+        action: "write"
+        target: "art_b"
+        values:
+          character_not_evident: true
+      - step: "S1 artifact B keeps the not clearly evident mark"
+        action: "assert"
+        target: "art_b"
+        asserts:
+          character_not_evident:
+            type: "value"
+            expected: true
+
+      - step: "S3 Create construct of profile P-B with a sub-construct"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "s_b"
+        values:
+          name: "Char OU Sub B"
+          code: "CTOU-SUB-B"
+          construct_id: "REC: con_b.id"
+
+      - step: "S3 Create indicator of profile P-B"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "i_b"
+        values:
+          name: "Char OU Indicator B"
+          code: "CTOU-IND-B"
+          construct_id: "REC: con_b.id"
+          subconstruct_id: "REC: s_b.id"
+
+      - step: "S3 artifact A does not offer the tag of P-B"
+        action: "search"
+        model: "school_character_subconstruct"
+        domain:
+          [
+            ["id", "=", "REC: s_b.id"],
+            ["id", "in", "EVAL: registry['art_a'].allowed_subconstruct_ids.ids"],
+          ]
+        save_as: "absent_tag_a"
+        expect_count: 0
+
+      - step: "S3 artifact A does not offer the indicator of P-B"
+        action: "search"
+        model: "school_character_indicator"
+        domain:
+          [
+            ["id", "=", "REC: i_b.id"],
+            ["id", "in", "EVAL: registry['art_a'].allowed_indicator_ids.ids"],
+          ]
+        save_as: "absent_ind_a"
+        expect_count: 0
+
+      - step: "S3 create an artifact of unit A tagged with a tag of P-B"
+        action: "create"
+        model: "school_learning_artifact"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: academic_year.id"
+          grade_class_id: "REC: class_a.id"
+          activity_name: "Char OU Rejected Create"
+          media_type: "photo"
+          user_id: "REF: base.user_admin"
+          dominant_subconstruct_ids: [[6, 0, ["REC: s_b.id"]]]
+        expect_error:
+          type: "ValidationError"
+          message_contains: "CTOU-SUB-B"
+      - step: "S3 write a tag of P-B on the artifact of unit A"
+        action: "write"
+        target: "art_a"
+        values:
+          secondary_subconstruct_ids: [[6, 0, ["REC: s_b.id"]]]
+        expect_error:
+          type: "ValidationError"
+          message_contains: "CTOU-SUB-B"
+      - step: "S3 write an indicator of P-B on the artifact of unit A"
+        action: "write"
+        target: "art_a"
+        values:
+          dominant_subconstruct_ids: [[6, 0, ["REC: s_b.id"]]]
+          dominant_indicator_ids: [[6, 0, ["REC: i_b.id"]]]
+        expect_error:
+          type: "ValidationError"
+          message_contains: "CTOU-IND-B"
+      - step: "S3 the artifact of unit A is still clean"
+        action: "assert"
+        target: "art_a"
+        asserts:
+          character_tag_out_of_profile:
+            type: "value"
+            expected: false
+
+      - step: "S4 Create artifact of unit A tagged while P-C has no unit"
+        action: "create"
+        model: "school_learning_artifact"
+        save_as: "art_c"
+        values:
+          school_id: "REC: school_a.id"
+          academic_year_id: "REC: academic_year.id"
+          grade_class_id: "REC: class_a.id"
+          activity_name: "Char OU Activity C"
+          media_type: "photo"
+          user_id: "REF: base.user_admin"
+          dominant_subconstruct_ids: [[6, 0, ["REC: s_c.id"]]]
+
+      - step: "S4 profile P-C is limited to unit B afterwards"
+        action: "write"
+        target: "p_c"
+        values:
+          operating_unit_ids: [[6, 0, ["REC: ou_b.id"]]]
+      - step: "S4 the old artifact is flagged"
+        action: "assert"
+        target: "art_c"
+        asserts:
+          character_tag_out_of_profile:
+            type: "value"
+            expected: true
+      - step: "S4 the filter finds the old artifact"
+        action: "search"
+        model: "school_learning_artifact"
+        domain:
+          [
+            ["character_tag_out_of_profile", "=", true],
+            ["id", "in", ["REC: art_c.id", "REC: art_a.id"]],
+          ]
+        save_as: "found_out_of_profile"
+        expect_count: 1
+      - step: "S4 the filter does not find the clean artifact"
+        action: "search"
+        model: "school_learning_artifact"
+        domain:
+          [["character_tag_out_of_profile", "=", true], ["id", "=", "REC: art_a.id"]]
+        save_as: "found_clean"
+        expect_count: 0
+      - step: "S4 the negative filter finds the clean artifact"
+        action: "search"
+        model: "school_learning_artifact"
+        domain:
+          [
+            ["character_tag_out_of_profile", "=", false],
+            ["id", "in", ["REC: art_c.id", "REC: art_a.id"]],
+          ]
+        save_as: "found_clean_negative"
+        expect_count: 1
+      - step: "S4 create user of unit A who can edit artifacts"
+        action: "create"
+        model: "res.users"
+        save_as: "user_a"
+        values:
+          name: "Char OU User A"
+          login: "char.ou.user.a@example.com"
+          groups_id:
+            [
+              [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: ssi_school_learning_artifact.school_learning_artifact_user_group",
+                  "REF:
+                  ssi_school_learning_artifact_operating_unit.school_learning_artifact_operating_unit_group",
+                ],
+              ],
+            ]
+          assigned_operating_unit_ids: [[6, 0, ["REC: ou_a.id"]]]
+          default_operating_unit_id: "REC: ou_a.id"
+      - step: "S4 user of unit A edits a field of the old artifact"
+        action: "write"
+        target: "art_c"
+        as_user: "user_a"
+        values:
+          activity_name: "Char OU Activity C edited"
+      - step: "S4 user of unit A replaces the tag of the old artifact"
+        action: "write"
+        target: "art_c"
+        as_user: "user_a"
+        values:
+          dominant_subconstruct_ids: [[6, 0, ["REC: s_a.id"]]]
+      - step: "S4 the tag of the other unit is still linked"
+        action: "assert"
+        target: "art_c"
+        asserts:
+          dominant_subconstruct_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: s_a"
+              - "REC: s_c"
+
+      - step: "S2 create indicator of P-A not effective at the grade type"
+        action: "create"
+        model: "school_character_subconstruct"
+        save_as: "s_a2"
+        values:
+          name: "Char OU Sub A2"
+          code: "CTOU-SUB-A2"
+          construct_id: "REC: con_a.id"
+      - step: "S2 create the indicator of the second tag"
+        action: "create"
+        model: "school_character_indicator"
+        save_as: "i_a2"
+        values:
+          name: "Char OU Indicator A2"
+          code: "CTOU-IND-A2"
+          construct_id: "REC: con_a.id"
+          subconstruct_id: "REC: s_a2.id"
+          grade_status_ids:
+            - - 0
+              - 0
+              - grade_type_id: "REC: grade_type.id"
+                status: "not_effective"
+      - step: "S2 give the indicator of P-A an effective status"
+        action: "write"
+        target: "i_a"
+        values:
+          grade_status_ids:
+            - - 0
+              - 0
+              - grade_type_id: "REC: grade_type.id"
+                status: "effective"
+      - step: "S2 the grade status still filters the tags"
+        action: "assert"
+        target: "art_a"
+        asserts:
+          allowed_subconstruct_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: s_a"
+      - step: "S2 the grade status still filters the indicators"
+        action: "assert"
+        target: "art_a"
+        asserts:
+          allowed_indicator_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: i_a"
