@@ -255,7 +255,16 @@ Solution: Select only the marks of the profiles of the unit of the artifact
             before = {
                 record.id: record._get_out_of_profile_mark_ids() for record in self
             }
+            # The sudo read above fills the cache shared by all
+            # environments with the unfiltered marks. Many2many write
+            # only reads, with the record rules, the ids missing from
+            # the cache, so it would delete the marks the user cannot
+            # see. Drop them to keep those marks.
+            self.invalidate_cache(fnames=list(_MARK_FIELDS), ids=self.ids)
         result = super().write(vals)
         if before:
             self._check_character_marks_in_profile(before)
+            # The check reads the marks with sudo; do not leave them
+            # in the cache for the later reads of the user.
+            self.invalidate_cache(fnames=list(_MARK_FIELDS), ids=self.ids)
         return result
