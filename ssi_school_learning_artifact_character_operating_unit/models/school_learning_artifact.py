@@ -211,7 +211,7 @@ class SchoolLearningArtifact(models.Model):
                 lambda mark, old=old_indicator_ids: mark.id not in old
             )
             if new_subconstructs or new_indicators:
-                codes = (new_subconstructs | new_indicators).mapped("code")
+                codes = new_subconstructs.mapped("code") + new_indicators.mapped("code")
                 error_message = (
                     _(
                         """
