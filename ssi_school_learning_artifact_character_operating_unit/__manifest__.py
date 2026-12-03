@@ -1,0 +1,24 @@
+# Copyright 2026 OpenSynergy Indonesia
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+{
+    "name": "School Learning Artifact - Character Tag Operating Unit",
+    "version": "14.0.1.0.0",
+    "website": "https://simetri-sinergi.id",
+    # pylint: disable=line-too-long
+    "author": "PT. Simetri Sinergi Indonesia, OpenSynergy Indonesia, Odoo Community Association (OCA)",  # noqa: B950
+    # pylint: enable=line-too-long
+    "license": "AGPL-3",
+    "installable": True,
+    "application": False,
+    "depends": [
+        "ssi_school_learning_artifact_character",
+        "ssi_school_learning_artifact_operating_unit",
+        "ssi_school_character_operating_unit",
+        "web_tour",
+    ],
+    "data": [
+        "views/school_learning_artifact.xml",
+        "views/assets.xml",
+    ],
+}
